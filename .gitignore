@@ -1,0 +1,8 @@
+node_modules/
+# Cache SQLite regenerado automaticamente en local/appdata desde el archivo unico de nodos
+data/*.db
+data/*.db-wal
+data/*.db-shm
+# Los PDFs fuente locales no necesitan versionarse en Git si se distribuye solo data/aris_knowledge_nodes.json
+docs/*.pdf
+.env

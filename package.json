@@ -1,0 +1,33 @@
+{
+  "name": "aris-knowledge-mcp",
+  "version": "1.0.0",
+  "description": "Base de conocimiento ARIS/SAT y servidor MCP para el equipo de desarrollo",
+  "main": "src/server.mjs",
+  "bin": {
+    "aris-kb-mcp": "./src/server.mjs"
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "ingest": "node --no-warnings scripts/ingest.mjs",
+    "start": "node --no-warnings src/server.mjs",
+    "start:http": "node --no-warnings src/http-server.mjs",
+    "check": "node --no-warnings src/server.mjs --check",
+    "test": "node --no-warnings scripts/test_mcp.mjs"
+  },
+  "files": [
+    "src/",
+    "data/aris_knowledge_nodes.json",
+    "README.md"
+  ],
+  "keywords": ["aris", "sat", "bpmn", "mcp", "knowledge-base"],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  }
+}
