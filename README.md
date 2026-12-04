@@ -21,7 +21,7 @@ Ideal para trabajar sin red o para que cada desarrollador ejecute todo en su má
 ### Instalación en la PC de cada compañero
 
 ```bash
-git clone <url-repo-interno> aris-knowledge-mcp
+git clone https://github.com/Krjkn/aris-knowledge-mcp.git
 cd aris-knowledge-mcp
 npm install
 npm install -g .   # Instala el comando global `aris-kb-mcp` (opcional)
