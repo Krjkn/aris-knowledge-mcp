@@ -23,6 +23,7 @@ async function testStdio() {
   const names = tools.tools.map((t) => t.name);
   console.log('   Tools:', names);
   assert.deepEqual(names, [
+    'query_aris_topic',
     'list_documents',
     'list_dimensions',
     'search_aris_docs',
@@ -31,6 +32,23 @@ async function testStdio() {
     'trace_aris_relations',
     'search_sat_rules',
   ]);
+
+  const topicRes = (
+    await client.callTool({
+      name: 'query_aris_topic',
+      arguments: { topic: 'operadores', query: 'Exclusivo', limit: 3 },
+    })
+  ).content[0].text;
+  const topicData = JSON.parse(topicRes);
+  assert.equal(topicData.topic, 'operadores');
+  assert.ok(topicData.hits.length > 0);
+  console.log('   query_aris_topic(operadores) OK:', topicData.hits.length, 'hits,', topicRes.length, 'chars');
+
+  const webTopicRes = JSON.parse(
+    (await client.callTool({ name: 'query_aris_topic', arguments: { topic: 'aris_web', limit: 2 } })).content[0].text
+  );
+  assert.ok(webTopicRes.hits.length > 0);
+  console.log('   query_aris_topic(aris_web) OK:', webTopicRes.hits.length, 'hits');
 
   const docs = JSON.parse((await client.callTool({ name: 'list_documents', arguments: {} })).content[0].text);
   assert.equal(docs.documents.length, 3);
@@ -112,7 +130,7 @@ async function testHttp() {
     await client.connect(transport);
 
     const tools = await client.listTools();
-    assert.equal(tools.tools.length, 7);
+    assert.equal(tools.tools.length, 8);
 
     const trace = JSON.parse(
       (await client.callTool({ name: 'trace_aris_relations', arguments: { node_name_or_id: 'Regla de Negocio N4', limit: 5 } }))
