@@ -91,13 +91,21 @@ Endpoints disponibles:
 
 ## Herramientas MCP Disponibles
 
-1. `list_documents` — Inventario de manuales, resumen del grafo y conteo de reglas `.amc`/`.act`.
-2. `list_dimensions` — Tabla de contenido por Dimensión, Subdimensión y rango de páginas.
-3. `search_aris_docs` — Búsqueda BM25 en español con citas exactas (documento, página, nivel, fragmento).
-4. `get_document_pages` — Lectura íntegra de hasta 5 páginas continuas (para tablas completas).
-5. `search_graph` — Búsqueda de nodos en el grafo de conocimiento (objetos, niveles, atributos SAT, estilos `.act`).
-6. `trace_aris_relations` — Traza conexiones válidas entrantes/salientes (`Objeto Origen -> Relación -> Objeto Destino`) con página y nivel exacto.
-7. `search_sat_rules` — Consulta `TypeNum`, atributos SAT AI, renombramientos y colores/dimensiones `.act`.
+1. `query_aris_topic` — Consulta rápida por tema (`simbologia`, `validaciones`, `nomenclatura`, `conexiones`, `interfaces`, `operadores`, `niveles`, `atributos_sat`, `estilos_act`, `aris_web`) con modo compacto por defecto.
+2. `list_documents` — Inventario de manuales, resumen del grafo y conteo de reglas `.amc`/`.act`.
+3. `list_dimensions` — Tabla de contenido por Dimensión, Subdimensión y rango de páginas.
+4. `search_aris_docs` — Búsqueda BM25 en español con citas exactas (documento, página, nivel, fragmento).
+5. `get_document_pages` — Lectura íntegra de hasta 3 páginas continuas (para tablas completas).
+6. `search_graph` — Búsqueda de nodos en el grafo de conocimiento (objetos, niveles, atributos SAT, estilos `.act`).
+7. `trace_aris_relations` — Traza conexiones válidas entrantes/salientes (`Objeto Origen -> Relación -> Objeto Destino`) con filtro opcional por nivel.
+8. `search_sat_rules` — Consulta `TypeNum`, atributos SAT AI, renombramientos y colores/dimensiones `.act`.
+
+### Variables de entorno configurables
+
+- `ARIS_KB_NODES`: ruta alternativa a `data/aris_knowledge_nodes.json`.
+- `ARIS_KB_CACHE_DB`: ruta alternativa para el caché local SQLite.
+- `HOST` / `PORT` / `ARIS_KB_API_KEY`: configuración del servidor HTTP (`npm run start:http`).
+- `ARIS_AMC_XML_PATH` / `ARIS_ACT_PATH`: rutas opcionales para `scripts/enrich_rules.py` (por defecto busca en `docs/`).
 
 ---
 

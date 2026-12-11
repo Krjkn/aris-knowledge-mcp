@@ -1,12 +1,23 @@
+import argparse
 import json
 import os
 import sqlite3
 import xml.etree.ElementTree as ET
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB_PATH = os.path.join(BASE_DIR, "data", "aris_kb.db")
-AMC_XML_PATH = r"C:\Users\SergioÁngelPalaciosC\Downloads\Filtro_SAT_AI_Consolidemos_V4_DECRYPTED.xml"
-ACT_PATH = r"C:\Users\SergioÁngelPalaciosC\Downloads\SAT AI Consolidemos_24112025.act"
+DEFAULT_DB_PATH = os.environ.get("ARIS_KB_SQLITE", os.path.join(BASE_DIR, "data", "aris_kb.db"))
+DEFAULT_AMC_XML_PATH = os.environ.get(
+    "ARIS_AMC_XML_PATH",
+    os.path.join(BASE_DIR, "docs", "Filtro_SAT_AI_Consolidemos_V4_DECRYPTED.xml"),
+)
+DEFAULT_ACT_PATH = os.environ.get(
+    "ARIS_ACT_PATH",
+    os.path.join(BASE_DIR, "docs", "SAT AI Consolidemos_24112025.act"),
+)
+
+DB_PATH = DEFAULT_DB_PATH
+AMC_XML_PATH = DEFAULT_AMC_XML_PATH
+ACT_PATH = DEFAULT_ACT_PATH
 
 
 def int_to_hex_color(val):
@@ -157,4 +168,12 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Enrich ARIS KB SQLite with .amc XML and .act template rules")
+    parser.add_argument("--db", default=DEFAULT_DB_PATH, help="Path to aris_kb.db")
+    parser.add_argument("--amc", default=DEFAULT_AMC_XML_PATH, help="Path to decrypted .amc XML file")
+    parser.add_argument("--act", default=DEFAULT_ACT_PATH, help="Path to .act template file")
+    args = parser.parse_args()
+    DB_PATH = args.db
+    AMC_XML_PATH = args.amc
+    ACT_PATH = args.act
     main()

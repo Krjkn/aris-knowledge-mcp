@@ -6,4 +6,5 @@ data/*.db-shm
 # Los PDFs fuente locales no necesitan versionarse en Git si se distribuye solo data/aris_knowledge_nodes.json
 docs/*.pdf
 .env
-.idea
+.idea/
+**/.idea/
